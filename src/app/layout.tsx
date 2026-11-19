@@ -40,6 +40,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN">
+      <head>
+        <script defer src="https://umamimy.vercel.app/script.js" data-website-id="320879fa-8ecb-40e4-9f28-c69bdf186626" />
+      </head>
       <body className="antialiased font-sans" suppressHydrationWarning>
         <Providers>
           <Header />
