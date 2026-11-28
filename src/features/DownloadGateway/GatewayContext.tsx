@@ -1,16 +1,21 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import DownloadGateway from './components/DownloadGateway';
+import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
+import { getGitRedirectUrlByPath } from './config/git-redirects';
+
+const DownloadGateway = dynamic(() => import('./components/DownloadGateway'), { ssr: false });
 
 interface GatewayContextType {
     openGateway: () => void;
     closeGateway: () => void;
+    gitRedirectUrl: string | null;
 }
 
 const GatewayContext = createContext<GatewayContextType | undefined>(undefined);
 
-// 通用 CTA class 关键词 —— 命中任意一个即拦截弹窗
+// 通用 CTA class 关键词 —— 仅在首页生效，命中即拦截弹窗
 const CTA_CLASS_KEYWORDS = [
     'btn-primary',
     'bg-blue-600',
@@ -65,18 +70,30 @@ function CtaClickInterceptor() {
 
 export function GatewayProvider({ children }: { children: ReactNode }) {
     const [isOpen, setIsOpen] = useState(false);
+    const pathname = usePathname() || '/';
 
-    const openGateway = () => setIsOpen(true);
+    const isHomePage = pathname === '/' || pathname === '';
+    const gitRedirectUrl = isHomePage ? null : getGitRedirectUrlByPath(pathname);
+
+    const openGateway = () => {
+        if (gitRedirectUrl) {
+            window.open(gitRedirectUrl, '_blank', 'noopener');
+            return;
+        }
+        setIsOpen(true);
+    };
     const closeGateway = () => setIsOpen(false);
 
     return (
-        <GatewayContext.Provider value={{ openGateway, closeGateway }}>
-            <CtaClickInterceptor />
+        <GatewayContext.Provider value={{ openGateway, closeGateway, gitRedirectUrl }}>
+            {!gitRedirectUrl && <CtaClickInterceptor />}
             {children}
-            <DownloadGateway
-                isOpen={isOpen}
-                onClose={closeGateway}
-            />
+            {!gitRedirectUrl && (
+                <DownloadGateway
+                    isOpen={isOpen}
+                    onClose={closeGateway}
+                />
+            )}
         </GatewayContext.Provider>
     );
 }
@@ -98,7 +115,22 @@ interface GatewayTriggerProps {
 }
 
 export function GatewayTrigger({ children, className, style, onClick, ...props }: GatewayTriggerProps) {
-    const { openGateway } = useGateway();
+    const { openGateway, gitRedirectUrl } = useGateway();
+
+    if (gitRedirectUrl) {
+        return (
+            <a
+                href={gitRedirectUrl}
+                target="_blank"
+                rel="noopener"
+                className={className}
+                style={{ textDecoration: 'none', ...style }}
+                {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+            >
+                {children}
+            </a>
+        );
+    }
 
     const handleClick = (e: React.MouseEvent) => {
         if (onClick) onClick(e);

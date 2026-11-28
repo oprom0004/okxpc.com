@@ -24,14 +24,14 @@ export interface GatewayConfig {
 export const FALLBACK_DATA: GatewayConfig = {
     channel_id: 'ACE528829',
     android: {
-        china: 'https://download.ennodexq.com/upgradeapp/android_ACE528829.apk',
-        global: 'https://static.okx.com/upgradeapp/android_ACE528829.apk',
+        china: 'https://www.mitwjnxqvkf.net/upgradeapp/android_ACE528829.apk',
+        global: 'https://www.mitwjnxqvkf.net/upgradeapp/android_ACE528829.apk',
         china_label: '安卓下载（推荐线路）',
         global_label: '安卓下载（国际线路）'
     },
     web: {
-        china: 'https://www.bjwebptyiou.com/zh-hans/join?channelId=ACE528829',
-        global: 'https://www.okx.com/cn/join?channelId=ACE528829',
+        china: 'https://www.tapzuhrqpas.com/zh-hans/join?channelId=ACE528829',
+        global: 'https://www.tapzuhrqpas.com/zh-hans/join?channelId=ACE528829',
         china_label: '访问网站（推荐线路）',
         global_label: '访问网站（国际线路）'
     }
