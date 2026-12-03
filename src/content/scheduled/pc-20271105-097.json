@@ -1,0 +1,63 @@
+{
+  "slug": "pc-20271105-097",
+  "status": "scheduled",
+  "publishDate": "2027-11-05",
+  "navLabel": "欧易app直连下载入口",
+  "metadata": {
+    "title": "欧易app直连下载入口｜Google Pixel原生安卓15侧载安装步骤（跨端协同·OKX/欧意交易所）",
+    "description": "讲解Google Pixel在原生安卓15环境下通过欧易app直连下载入口侧载安装APK的步骤、受限设置解锁、Play Protect放行及Passkey跨端联动。"
+  },
+  "hero": {
+    "title": "Google Pixel原生安卓15侧载安装步骤与Passkey跨端协同",
+    "subtitle": "欧易app直连下载入口 · 2027-11-05 更新 · 手机APP与桌面端协同指引",
+    "cta": "获取欧易安卓 / APP 下载入口",
+    "useGateway": true
+  },
+  "intro": {
+    "title": "在原生Android 15开启浏览器侧载权限与Play Protect放行",
+    "content": [
+      "Google Pixel搭载纯粹的原生Android 15系统，没有任何国内厂商定制UI的多余弹窗，但谷歌在原生安卓15中引入了更严格的「侧载（Sideloading）受限设置」和Play Protect实时扫描机制。通过欧易app直连下载入口拉取安装包时，正确处理原生系统的授权流程，还能顺便激活Pixel内置的Titan M2安全芯片来加持PC端Passkey免密登录。",
+      "打开Google Pixel手机的「Settings（设置）-> Apps（应用）-> Special app access（特殊应用权限）-> Install unknown apps（安装未知应用）」。选中你下载APK的浏览器（如Chrome）以及系统内置的「Files（文件）」，打开「Allow from this source（允许来自此来源）」。",
+      "开始通过Chrome从欧易app直连下载入口保存APK时，Chrome底栏可能会弹出「File might be harmful（此文件可能有害）」，点击「Download anyway（仍然下载）」。点击安装时若出现「Google Play Protect」扫描提示框，展开「More details（更多详情）」并点选「Install anyway（仍要安装）」即可。"
+    ]
+  },
+  "sections": [
+    {
+      "title": "在原生Android 15开启浏览器侧载权限与Play Protect放行",
+      "description": "打开Google Pixel手机的「Settings（设置）-> Apps（应用）-> Special app access（特殊应用权限）-> Install unknown apps（安装未知应用）」。选中你下载APK的浏览器（如Chrome）以及系统内置的「Files（文件）」，打开「Allow from this source（允许来自此来源）」。 开始通过Chrome从欧易app直连下载入口保存APK时，Chrome底栏可能会弹出「File might be harmful（此文件可能有害）」，点击「Download anyway（仍然下载）」。点击安装时若出现「Google Play Protect」扫描提示框，展开「More details（更多详情）」并点选「Install anyway（仍要安装）」即可。 要点：权限路径：Settings -> Apps -> Special app access -> Install unknown apps；Pixel浏览器提示文件风险提示属于原生对所有`.apk`文件的通用警示，核对来源后点击「Download anyway」；切勿盲目彻底关闭Play Protect，选择单次「Install anyway」即可安全兼顾日常防护。",
+      "cta": "查看安卓与客户端入口",
+      "href": "/app/anzhuo"
+    },
+    {
+      "title": "破解Android 15「受限设置」对无障碍与敏感权限的锁定",
+      "description": "Android 15最容易绊倒侧载用户的新规叫做「Restricted Settings（受限设置）」：凡是未通过Play商店而是通过浏览器侧载安装的应用，系统默认会锁定部分高级敏感权限，例如通知读取或特定的生物识别授权，点开关时会弹出灰色的不可点击提示。 如果你装完OKX/欧意交易所客户端后发现某个关键权限开关无法拨动，不必重装：只需打开「Settings -> Apps -> See all apps -> OKX」，点击界面右上角的「三个点」图标，选择「Allow restricted settings（允许受限设置）」并用指纹解锁确认，被封印的选项即刻恢复正常。 要点：解锁路径：应用信息页右上角三点菜单 -> Allow restricted settings（允许受限设置）；验证指纹解锁后，再返回权限页即可顺利打开通知、相机或生物识别开关；若系统开启了「高级保护计划（Advanced Protection）」，侧载前需确认该账号是否受限于企业管理策略。",
+      "cta": "查看安卓与客户端入口",
+      "href": "/app/anzhuo"
+    },
+    {
+      "title": "激活Pixel硬件Passkey实现与PC桌面端无缝无密码协同",
+      "description": "Pixel手机拥有优秀的硬件安全芯片和原生Credential Manager凭据管理器，跟OKX的多端通行密钥（Passkey）堪称绝配。装好APP登录账号后，强烈推荐立即进入「安全中心 -> 通行密钥（Passkey）」，按照引导将当前Pixel设备绑定为你的核心硬件密钥。 当你在Mac或Windows电脑端登录欧易网页端或桌面客户端时，除了扫码登录外，还能直接选用「Passkey跨设备蓝牙验证」。电脑屏幕弹出二维码后用Pixel扫一下，通过指尖轻触屏幕指纹，无需输入密码和短信码，瞬间完成与硬件芯片绑定的安全通行。 要点：绑定路径：安全中心 -> 通行密钥（Passkey）-> 添加Passkey并保存至Google Password Manager；Pixel端Passkey支持跨平台扫码响应Windows或macOS的WebAuthn安全登录挑战；确保手机「Settings -> Security & privacy」内设备锁与Google账户同步保持开启。",
+      "cta": "查看安卓与客户端入口",
+      "href": "/app/anzhuo"
+    },
+    {
+      "title": "欧易app直连下载入口实操步骤清单",
+      "description": "1. 放开Chrome与Files的安装未知应用开关：进入Pixel「Settings -> Apps -> Special app access -> Install unknown apps」，为Chrome及Files授予权限。 2. 从直连入口保存并跳过Play Protect单次警告：打开欧易app直连下载入口下载APK，点击「Download anyway」保存，安装时点选「More details -> Install anyway」。 3. 在应用详情右上角解除Android 15受限设置：若遇部分高级权限被灰显锁定，打开OKX应用信息页右上角三点菜单点击「Allow restricted settings」并验证指纹。 4. 绑定硬件Passkey对接电脑端极速登录：在APP安全中心生成Pixel专属Passkey，随后在PC端登录界面测试蓝牙或二维码Passkey无密码验证。",
+      "cta": "前往下载中心",
+      "href": "/app"
+    }
+  ],
+  "faq": {
+    "title": "常见问题解答",
+    "items": [
+      {
+        "question": "我的Google Pixel在应用信息右上角找不到「Allow restricted settings」三个点怎么办？",
+        "answer": "只有当你在实际使用中被系统真正拦截过一次受限权限弹窗之后，右上角的「Allow restricted settings」菜单选项才会显示出来；如果所有需要用到的相机、通知和生物识别权限本来就能正常开启，说明并未触发受限，无需额外操作。"
+      },
+      {
+        "question": "通过侧载安装的欧易APP，在Pixel上后续能收到应用内自动更新提醒吗？",
+        "answer": "可以。OKX客户端内置了独立的版本检测模块，在「关于欧易 -> 检查更新」里会实时提示最新版本，无需依赖Google Play也能直接拉取增量包更新。"
+      }
+    ]
+  }
+}
