@@ -2,8 +2,7 @@
 
 import { useState, useCallback, useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { fetchGatewayConfig, GatewayConfig } from '../lib/gateway-client';
-import { FALLBACK_DATA } from '../config/fallback-data';
+import { fetchGatewayConfig, GatewayConfig } from '../lib/gateway-client'
 import styles from './DownloadGateway.module.css'
 
 interface DownloadGatewayProps {
@@ -44,7 +43,7 @@ export default function DownloadGateway({
 }: DownloadGatewayProps) {
     const [internalIsOpen, setInternalIsOpen] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
-    const [config, setConfig] = useState<GatewayConfig>(FALLBACK_DATA)
+    const [config, setConfig] = useState<GatewayConfig | null>(null)
     const [error, setError] = useState<string | null>(null)
     const [mounted, setMounted] = useState(false)
     const [isInternationalExpanded, setInternationalExpanded] = useState(false);
@@ -52,40 +51,31 @@ export default function DownloadGateway({
     const isControlled = typeof controlledIsOpen !== 'undefined';
     const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
 
+    useEffect(() => {
+        setMounted(true)
+        return () => setMounted(false)
+    }, [])
+
     const loadConfig = useCallback(async () => {
+        setIsLoading(true)
+        setError(null)
         try {
-            const data = await fetchGatewayConfig();
-            if (data && data.web && data.android) {
-                setConfig(data);
-            }
+            const data = await fetchGatewayConfig()
+            setConfig(data)
         } catch (err) {
-            console.warn('Background gateway refresh note:', err);
+            console.error('Failed to load download config', err)
+            setError('获取下载链接失败，请稍后重试')
+        } finally {
+            setIsLoading(false)
         }
-    }, []);
+    }, [])
 
+    // Effect to load config when opened
     useEffect(() => {
-        setMounted(true);
-        return () => setMounted(false);
-    }, []);
-
-    useEffect(() => {
-        if (isOpen) {
+        if (isOpen && !config && !isLoading && !error) {
             loadConfig();
         }
-    }, [isOpen, loadConfig]);
-
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-        return () => {
-            document.body.style.overflow = 'unset';
-        };
-    }, [isOpen]);
-
-    
+    }, [isOpen, config, isLoading, error, loadConfig]);
 
     const handleInternalOpen = () => {
         if (!isControlled) {
@@ -111,6 +101,17 @@ export default function DownloadGateway({
     }
 
     // Prevent scrolling
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = 'hidden'
+        } else {
+            document.body.style.overflow = 'unset'
+        }
+        return () => {
+            document.body.style.overflow = 'unset'
+        }
+    }, [isOpen])
+
     if (!mounted) return null
 
     const modalContent = (
@@ -120,10 +121,29 @@ export default function DownloadGateway({
             <div className={styles.modal}>
                 <div className={styles.header}>
                     <h3 className={styles.title}>选择访问方式</h3>
-                    
+                    {isLoading && (
+                        <p className={styles.description}>
+                            正在加载访问选项...
+                        </p>
+                    )}
                 </div>
 
-                {config ? (
+                {isLoading ? (
+                    <div className={styles.loading}>
+                        <div className={styles.spinner}></div>
+                        <p>正在加载...</p>
+                    </div>
+                ) : error ? (
+                    <div className={styles.error}>
+                        <p>{error}</p>
+                        <button
+                            onClick={loadConfig}
+                            style={{ marginTop: '12px', padding: '6px 16px', background: '#333', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+                        >
+                            重试
+                        </button>
+                    </div>
+                ) : config ? (
                     <>
                         {/* Domestic Group (Green Theme) */}
                         <div className={styles.group}>
