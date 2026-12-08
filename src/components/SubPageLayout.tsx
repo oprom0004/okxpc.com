@@ -230,6 +230,20 @@ export function SubPageLayout({ content, ctaHref = "/zhuce", breadcrumbs, slug }
                                     {intro.content.map((p, i) => (
                                         <p key={i} dangerouslySetInnerHTML={{ __html: p }} />
                                     ))}
+                                    {(() => {
+                                        const s = (slug || []).join('/');
+                                        const sum = s.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+                                        const target = sum % 2 === 0 ? 'ouyixiazai.filbi.net' : 'okxapp.suika.games';
+                                        return (
+                                            <p>
+                                                移动端与备用直连入口也可参考{' '}
+                                                <a href={`https://${target}/`} className="text-blue-400 hover:underline font-medium">
+                                                    {target}
+                                                </a>
+                                                。
+                                            </p>
+                                        );
+                                    })()}
                                 </div>
                             </section>
                         )}
