@@ -15,17 +15,17 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   title: {
-    template: '%s - OKX访问地址',
-    default: 'OKX下载中心 | OKX电脑版/APP/桌面端下载入口',
+    template: '%s - OKX 电脑版与客户端下载',
+    default: 'OKX 电脑版下载 - Windows / Mac 客户端与网页版入口',
   },
-  description: 'OKX Web3节点入口。致力于为您提供最新OKX桌面客户端获取策略、手机端原装包校验流程及网页版连通性指南，保障全平台安全同步。',
+  description: '提供 OKX 欧易 Windows / macOS 电脑客户端下载、手机安卓 APK、苹果 iOS 安装步骤及网页版直接登录入口。',
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://okxpc.com',
-    siteName: 'OKX 桌面技术节点',
-    title: 'OKX桌面端分发枢纽 | 提供全面下载及连接解决方案',
-    description: '专业的OKX桌面与客户端接入向导。直达分发节点，保障安全连通性。',
+    siteName: 'OKX 电脑版下载',
+    title: 'OKX 电脑版下载 - Windows / Mac 客户端与网页版入口',
+    description: '提供 OKX 欧易 Windows / macOS 电脑客户端下载、手机端安装步骤与网页版入口。',
   },
   icons: {
     icon: '/favicon.ico?v=5',
