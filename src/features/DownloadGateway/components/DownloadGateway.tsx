@@ -34,6 +34,25 @@ const IconApple = () => (
     </svg>
 );
 
+let sharedGatewayConfig: GatewayConfig | null = null;
+let sharedLoadPromise: Promise<GatewayConfig> | null = null;
+
+function getSharedGatewayConfig(): Promise<GatewayConfig> {
+    if (sharedGatewayConfig) return Promise.resolve(sharedGatewayConfig);
+    if (!sharedLoadPromise) {
+        sharedLoadPromise = fetchGatewayConfig()
+            .then((data) => {
+                sharedGatewayConfig = data;
+                return data;
+            })
+            .catch((err) => {
+                sharedLoadPromise = null;
+                throw err;
+            });
+    }
+    return sharedLoadPromise;
+}
+
 export default function DownloadGateway({
     triggerText = '立即下载',
     variant = 'primary',
@@ -43,7 +62,7 @@ export default function DownloadGateway({
 }: DownloadGatewayProps) {
     const [internalIsOpen, setInternalIsOpen] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
-    const [config, setConfig] = useState<GatewayConfig | null>(null)
+    const [config, setConfig] = useState<GatewayConfig | null>(() => sharedGatewayConfig)
     const [error, setError] = useState<string | null>(null)
     const [mounted, setMounted] = useState(false)
     const [isInternationalExpanded, setInternationalExpanded] = useState(false);
@@ -53,6 +72,11 @@ export default function DownloadGateway({
 
     useEffect(() => {
         setMounted(true)
+        getSharedGatewayConfig()
+            .then((data) => {
+                setConfig((prev) => prev || data);
+            })
+            .catch(() => {});
         return () => setMounted(false)
     }, [])
 
@@ -60,7 +84,7 @@ export default function DownloadGateway({
         setIsLoading(true)
         setError(null)
         try {
-            const data = await fetchGatewayConfig()
+            const data = await getSharedGatewayConfig()
             setConfig(data)
         } catch (err) {
             console.error('Failed to load download config', err)

@@ -151,7 +151,7 @@ export default function HomePage() {
             <section style={{ background: 'var(--bg-base)' }} className="py-8">
                 <div className="max-w-4xl mx-auto px-5 text-xs sm:text-sm text-slate-400 leading-relaxed">
                     <p>
-                        延伸参考：安卓手机直装与电脑客户端详细说明可查看 <a href="https://xiazai.ouyicex.com/" target="_blank" rel="noopener" className="underline text-blue-400">https://xiazai.ouyicex.com/</a>；手机端安装与苹果 iOS 切换步骤可参考 <a href="https://app.okooyi.com/" target="_blank" rel="noopener" className="underline text-blue-400">https://app.okooyi.com/</a>。
+                        延伸参考：安卓手机直装与电脑客户端详细说明可查看 <a href="https://ouyi26.download/" target="_blank" rel="noopener" className="underline text-blue-400">https://ouyi26.download/</a>；手机端安装与苹果 iOS 切换步骤可参考 <a href="https://app.okooyi.com/" target="_blank" rel="noopener" className="underline text-blue-400">https://app.okooyi.com/</a>。
                     </p>
                 </div>
             </section>
