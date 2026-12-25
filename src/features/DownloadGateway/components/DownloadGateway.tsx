@@ -175,10 +175,10 @@ export default function DownloadGateway({
 
     // Effect to load config when opened
     useEffect(() => {
-        if (isOpen && !config && !isLoading && !error) {
+        if (isOpen && !config && !isLoading) {
             loadConfig();
         }
-    }, [isOpen, config, isLoading, error, loadConfig]);
+    }, [isOpen, config, isLoading, loadConfig]);
 
     const handleInternalOpen = () => {
         if (!isControlled) {
@@ -231,7 +231,7 @@ export default function DownloadGateway({
                     )}
                 </div>
 
-                {isLoading ? (
+                {(isLoading || (!config && !error)) ? (
                     <div className={styles.loading}>
                         <div className={styles.spinner}></div>
                         <p>正在加载...</p>

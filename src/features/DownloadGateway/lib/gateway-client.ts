@@ -1,44 +1,40 @@
 import { GATEWAY_CONFIG } from '../config/gateway.config';
-import { FALLBACK_DATA, GatewayConfig } from '../config/fallback-data';
+import type { GatewayConfig } from '../config/fallback-data';
 
 export type { GatewayConfig };
 
-/**
- * Fetch download links configuration from the Gateway API.
- * 自动轮询配置的多个 Worker 节点。
- * 当所有节点都失败时，才降级到本地 Fallback 数据。
- */
+async function fetchWithTimeout(url: string, ms: number): Promise<GatewayConfig> {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            cache: 'no-store',
+            signal: ctrl.signal,
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        if (!data || !data.android?.china || !data.web?.china) {
+            throw new Error('Invalid gateway config');
+        }
+        return data;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 export async function fetchGatewayConfig(): Promise<GatewayConfig> {
     const { endpoints } = GATEWAY_CONFIG.gateway;
+    const list = (endpoints || []).filter(Boolean);
 
-    // Use fallback data if no endpoints configured
-    if (!endpoints || endpoints.length === 0) {
-        await new Promise(resolve => setTimeout(resolve, 300));
-        return FALLBACK_DATA;
-    }
-
-    // Try each endpoint in order (Failover Strategy)
-    for (const url of endpoints) {
-        if (!url) continue;
-
+    for (const url of list) {
         try {
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' },
-                cache: 'no-store',
-            });
-
-            if (response.ok) {
-                const data = await response.json();
-                return data;
-            } else {
-                console.warn(`Gateway fetch failed for ${url}: ${response.status}`);
-            }
+            return await fetchWithTimeout(url, 5500);
         } catch (error) {
-            console.warn(`Gateway connection error for ${url}:`, error);
+            console.warn(`Gateway fetch failed for ${url}:`, error);
         }
     }
 
-    console.error('All gateway endpoints failed. Falling back to local data.');
-    return FALLBACK_DATA;
+    throw new Error('All gateway endpoints failed');
 }
